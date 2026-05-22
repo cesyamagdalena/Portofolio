@@ -86,16 +86,22 @@
             font-size: 12px;
             font-weight: 600;
             letter-spacing: 0.5px;
-            transition: color 0.3s;
+            transition: all 0.3s ease;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
         }
 
-        .nav-menu a:hover {
+        .nav-menu a:hover, .nav-menu a.active {
             color: #ffffff;
+        }
+        
+        .nav-menu a.active {
+            border-bottom: 2px solid #ffffff;
         }
 
         /* --- Section Common Style --- */
         section {
-            padding: 50px 0 50px 0; /* Jarak yang seimbang dan tidak terlalu jauh */
+            padding: 80px 0; /* Jarak antar-section yang lebih ideal saat di-scroll */
             scroll-margin-top: 110px; 
             display: flex;
         }
@@ -218,7 +224,6 @@
             font-size: 14px;
             line-height: 1.8;
             max-width: 800px;
-            margin-self: center;
             margin: 0 auto 40px auto;
         }
 
@@ -272,7 +277,7 @@
         .project-header {
             width: 100%;
             display: flex;
-            justify-content: flex-end; /* Posisi teks "Project Me" di sebelah kanan sesuai gambar */
+            justify-content: flex-end; 
             margin-bottom: 40px;
         }
 
@@ -283,11 +288,11 @@
         }
 
         .project-header h2 span:first-child {
-            color: #a3c4f3; /* Warna biru untuk kata "Project" */
+            color: #a3c4f3; 
         }
 
         .project-header h2 span:last-child {
-            color: #e5a4a4; /* Warna pink untuk kata "Me" */
+            color: #e5a4a4; 
         }
 
         .project-grid {
@@ -336,7 +341,11 @@
         }
 
         .project-info h4 span {
-            color: #ff7a00; /* Warna orange pudar pada teks label figma kanan */
+            color: #e5a4a4;
+        }
+
+        .project-info h4 .span-jejak {
+            color: #81c784; /* Menyesuaikan aksen hijau JejakSehat */
         }
 
         .tag-figma {
@@ -353,7 +362,7 @@
         .btn-arrow {
             width: 36px;
             height: 36px;
-            background-color: #e5a4a4; /* Menyesuaikan aksen lingkaran tombol panah */
+            background-color: #e5a4a4; 
             color: #2b2b2b;
             border-radius: 50%;
             display: flex;
@@ -366,6 +375,76 @@
 
         .btn-arrow:hover {
             transform: scale(1.1);
+        }
+
+        /* --- 4. Skills Section --- */
+        .skills-section {
+            flex-direction: column;
+            width: 100%;
+            margin-bottom: 100px; /* Memberikan space di akhir halaman */
+        }
+
+        .skills-header {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start; 
+            margin-bottom: 40px;
+        }
+
+        .skills-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .skills-header h2 span {
+            color: #a3c4f3;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .skill-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.07);
+            border-color: rgba(163, 196, 243, 0.4);
+        }
+
+        .skill-card i {
+            font-size: 36px;
+        }
+
+        /* Custom warna icon sesuai tech stack */
+        .fa-html5 { color: #e34c26; }
+        .fa-css3-alt { color: #264de4; }
+        .fa-js { color: #f7df1e; }
+        .fa-php { color: #777bb4; }
+        .fa-laravel { color: #ff2d20; }
+        .fa-react { color: #61dafb; }
+        .fa-bootstrap { color: #7952b3; }
+        .fa-figma { color: #f24e1e; }
+
+        .skill-card span {
+            font-size: 13px;
+            font-weight: 500;
+            color: #dddddd;
         }
 
         /* --- Responsif --- */
@@ -389,8 +468,11 @@
                 flex-direction: column;
                 gap: 25px;
             }
-            .project-header {
+            .project-header, .skills-header {
                 justify-content: center;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
     </style>
@@ -404,10 +486,10 @@
                 <div class="logo-text">Portofolio.</div>
             </div>
             <nav class="nav-menu">
-                <a href="#home">HOME</a>
+                <a href="#home" class="active">HOME</a>
                 <a href="#about">ABOUT ME</a>
                 <a href="#project">PROJECT</a>
-                <a href="#">SKILLS</a>
+                <a href="#skills">SKILLS</a>
             </nav>
         </header>
 
@@ -490,7 +572,7 @@
                     </div>
                     <div class="project-footer">
                         <div class="project-info">
-                            <h4>Web Design <span>JejakSehat</span></h4>
+                            <h4>Web Design <span class="span-jejak">JejakSehat</span></h4>
                             <span class="tag-figma">Figma</span>
                         </div>
                         <a href="#" class="btn-arrow">
@@ -500,20 +582,68 @@
                 </div>
             </div>
         </section>
+
+        <section id="skills" class="skills-section">
+            <div class="skills-header">
+                <h2>My <span>Skills</span></h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <span>HTML5</span>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS3</span>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-php"></i>
+                    <span>PHP</span>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-laravel"></i>
+                    <span>Laravel</span>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-react"></i>
+                    <span>React JS</span>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-bootstrap"></i>
+                    <span>Bootstrap</span>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-figma"></i>
+                    <span>Figma</span>
+                </div>
+            </div>
+        </section>
     </div>
 
     <script>
-        const links = document.querySelectorAll('.nav-menu a');
-        links.forEach(link => {
-            link.addEventListener('click', function() {
-                links.forEach(l => {
-                    l.classList.remove('active');
-                    l.style.borderBottom = 'none';
-                    l.style.color = '#999999';
-                });
-                this.classList.add('active');
-                this.style.borderBottom = '2px solid #ffffff';
-                this.style.color = '#ffffff';
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        // Fungsi otomatis mengubah menu active saat user scroll halaman
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
             });
         });
     </script>
